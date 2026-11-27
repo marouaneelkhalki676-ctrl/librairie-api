@@ -1,0 +1,300 @@
+/* =========================================================
+   Charte graphique — LivresGourmands.net
+   Palette : olive / terracotta / crème / anthracite
+   Contraste texte/fond ≥ WCAG AA
+   ========================================================= */
+:root {
+  --olive: #4f5d32;
+  --olive-dark: #3a4524;
+  --olive-soft: #e8edd9;
+  --terracotta: #b54a2e;
+  --terracotta-dark: #8f3822;
+  --cream: #f7f1e8;
+  --cream-deep: #efe6d6;
+  --anthracite: #1f2420;
+  --muted: #5a635c;
+  --success: #3d6b4f;
+  --danger: #9b2c2c;
+  --radius: 0.35rem;
+  --shadow: 0 10px 30px rgba(31, 36, 32, 0.08);
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Source Sans 3", "Segoe UI", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--anthracite);
+  background:
+    radial-gradient(circle at top left, rgba(79, 93, 50, 0.08), transparent 35%),
+    linear-gradient(180deg, var(--cream) 0%, #fffdf8 45%, var(--cream-deep) 100%);
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, .brand-font {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  color: var(--anthracite);
+}
+
+a {
+  color: var(--olive);
+  text-decoration-thickness: 0.08em;
+}
+
+a:hover,
+a:focus-visible {
+  color: var(--terracotta);
+}
+
+:focus-visible {
+  outline: 3px solid var(--terracotta);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--anthracite);
+  color: #fff;
+  padding: 0.75rem 1rem;
+  z-index: 2000;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+/* Navbar */
+.lg-navbar {
+  background: rgba(247, 241, 232, 0.92) !important;
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(31, 36, 32, 0.08);
+}
+
+.lg-brand {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.35rem;
+  color: var(--olive) !important;
+}
+
+.lg-brand span {
+  color: var(--terracotta);
+}
+
+.lg-navbar .nav-link {
+  color: var(--anthracite) !important;
+  font-weight: 600;
+}
+
+.lg-navbar .nav-link:hover,
+.lg-navbar .nav-link.active {
+  color: var(--terracotta) !important;
+}
+
+/* Hero accueil */
+.lg-hero {
+  position: relative;
+  min-height: min(78vh, 640px);
+  display: grid;
+  align-items: end;
+  color: #fff;
+  background:
+    linear-gradient(120deg, rgba(31, 36, 32, 0.78), rgba(79, 93, 50, 0.45)),
+    url("https://images.unsplash.com/photo-1466637574441-749b8f19452f?w=1600&h=900&fit=crop")
+      center / cover no-repeat;
+  overflow: hidden;
+}
+
+.lg-hero-inner {
+  padding: 4rem 0 3rem;
+  max-width: 40rem;
+  animation: rise 0.8s ease both;
+}
+
+.lg-hero h1 {
+  color: #fff;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  margin-bottom: 0.75rem;
+}
+
+.lg-hero p {
+  font-size: 1.15rem;
+  color: rgba(255, 255, 255, 0.92);
+  max-width: 34rem;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease both;
+}
+
+/* Boutons */
+.btn-olive {
+  --bs-btn-bg: var(--olive);
+  --bs-btn-border-color: var(--olive);
+  --bs-btn-hover-bg: var(--olive-dark);
+  --bs-btn-hover-border-color: var(--olive-dark);
+  --bs-btn-color: #fff;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-active-bg: var(--olive-dark);
+  --bs-btn-active-border-color: var(--olive-dark);
+  --bs-btn-active-color: #fff;
+}
+
+.btn-terracotta {
+  --bs-btn-bg: var(--terracotta);
+  --bs-btn-border-color: var(--terracotta);
+  --bs-btn-hover-bg: var(--terracotta-dark);
+  --bs-btn-hover-border-color: var(--terracotta-dark);
+  --bs-btn-color: #fff;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-active-bg: var(--terracotta-dark);
+  --bs-btn-active-border-color: var(--terracotta-dark);
+  --bs-btn-active-color: #fff;
+}
+
+.btn-outline-olive {
+  --bs-btn-color: var(--olive);
+  --bs-btn-border-color: var(--olive);
+  --bs-btn-hover-bg: var(--olive);
+  --bs-btn-hover-border-color: var(--olive);
+  --bs-btn-hover-color: #fff;
+}
+
+/* Cartes livres */
+.book-card {
+  background: #fffdf9;
+  border: 1px solid rgba(31, 36, 32, 0.08);
+  border-radius: var(--radius);
+  overflow: hidden;
+  height: 100%;
+  box-shadow: var(--shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.book-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(31, 36, 32, 0.12);
+}
+
+.book-card img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  background: var(--olive-soft);
+}
+
+.book-card.epuise {
+  opacity: 0.78;
+}
+
+.badge-epuise {
+  background: var(--danger) !important;
+}
+
+.badge-stock {
+  background: var(--success) !important;
+}
+
+.price {
+  font-weight: 700;
+  color: var(--terracotta);
+  font-size: 1.15rem;
+}
+
+.section-title {
+  margin: 2rem 0 1rem;
+}
+
+.filters-bar {
+  background: rgba(255, 253, 249, 0.9);
+  border: 1px solid rgba(31, 36, 32, 0.08);
+  border-radius: var(--radius);
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.product-cover {
+  width: 100%;
+  max-height: 520px;
+  object-fit: cover;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.lg-footer {
+  margin-top: 4rem;
+  background: var(--anthracite);
+  color: #e8ebe6;
+  padding: 2.5rem 0 1.5rem;
+}
+
+.lg-footer a {
+  color: #f0d2c4;
+}
+
+.admin-shell {
+  min-height: 70vh;
+}
+
+.admin-side .nav-link {
+  color: var(--anthracite);
+  font-weight: 600;
+  border-radius: var(--radius);
+}
+
+.admin-side .nav-link.active,
+.admin-side .nav-link:hover {
+  background: var(--olive-soft);
+  color: var(--olive-dark);
+}
+
+.auth-panel {
+  max-width: 480px;
+  margin: 2rem auto;
+  background: #fffdf9;
+  border: 1px solid rgba(31, 36, 32, 0.08);
+  border-radius: var(--radius);
+  padding: 2rem;
+  box-shadow: var(--shadow);
+  animation: rise 0.45s ease both;
+}
+
+.table thead th {
+  background: var(--olive-soft);
+  color: var(--anthracite);
+}
+
+.alert-accessible {
+  border-left: 4px solid var(--terracotta);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

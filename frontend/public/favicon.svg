@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="LivresGourmands">
+  <rect width="64" height="64" rx="10" fill="#5C6B3A"/>
+  <path d="M16 18h22c4 0 7 3 7 7v24H23c-4 0-7-3-7-7V18z" fill="#F7F1E8"/>
+  <path d="M23 18v24c0 2 1.5 4 4 4h18" stroke="#C45C3A" stroke-width="3" fill="none"/>
+  <circle cx="42" cy="22" r="5" fill="#C45C3A"/>
+</svg>

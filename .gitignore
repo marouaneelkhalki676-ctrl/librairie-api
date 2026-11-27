@@ -1,3 +1,29 @@
-node_modules
+# Dépendances
+node_modules/
+backend/node_modules/
+frontend/node_modules/
+
+# Secrets et environnement
+backend/.env
 .env
+.env.local
+
+# Build front-end
+frontend/dist/
+frontend/build/
+
+# Logs et OS
 *.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Fichiers de travail locaux (hors dépôt GitHub)
+fichiers_travail_hors_github/
+fichiers_travail_design/
+Remise_Etape03_LEA/
+
+# IDE
+.idea/
+.vscode/
+*.swp

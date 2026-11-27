@@ -1,6 +1,11 @@
 -- ============================================================
---  Librairie en ligne - Schéma MySQL 8 (DDL)
---  420-WA6-AG - Étape 02
+--  LivresGourmands.net — Schéma MySQL 8 (DDL + données de démo)
+--  420-WA6-AG — Étapes 02 / 03
+--  Cardinalités corrigées :
+--    categories (1) —— (0..N) ouvrages
+--    panier (1) —— (0..N) panier_items
+--    commandes (1) —— (0..1) payments
+--    listes_cadeaux (1) —— (0..N) liste_items
 -- ============================================================
 CREATE DATABASE IF NOT EXISTS librairie
   CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -16,7 +21,7 @@ CREATE TABLE users (
   id            INT AUTO_INCREMENT PRIMARY KEY,
   nom           VARCHAR(100)  NOT NULL,
   email         VARCHAR(255)  NOT NULL,
-  password_hash VARCHAR(255)  NOT NULL,
+  password_hash VARCHAR(255)  NOT NULL, -- bcrypt (bcryptjs)
   role          ENUM('client','editeur','gestionnaire','administrateur') NOT NULL DEFAULT 'client',
   actif         BOOLEAN       NOT NULL DEFAULT TRUE,
   created_at    TIMESTAMP     NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -33,7 +38,7 @@ CREATE TABLE categories (
   CONSTRAINT uq_categories_nom UNIQUE (nom)
 ) ENGINE=InnoDB;
 
--- 3. ouvrages
+-- 3. ouvrages (image_url pour les couvertures servies via /image)
 CREATE TABLE ouvrages (
   id           INT AUTO_INCREMENT PRIMARY KEY,
   titre        VARCHAR(255)  NOT NULL,
@@ -42,6 +47,7 @@ CREATE TABLE ouvrages (
   description  TEXT NULL,
   prix         DECIMAL(10,2) NOT NULL,
   stock        INT           NOT NULL DEFAULT 0,
+  image_url    VARCHAR(255)  NULL,
   categorie_id INT NULL,
   created_at   TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at   TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -67,7 +73,7 @@ CREATE TABLE panier (
   INDEX idx_panier_expiration (actif, updated_at)
 ) ENGINE=InnoDB;
 
--- 5. panier_items
+-- 5. panier_items — Panier (1) —— (0..N) panier_items
 CREATE TABLE panier_items (
   id            INT AUTO_INCREMENT PRIMARY KEY,
   panier_id     INT NOT NULL,
@@ -125,7 +131,7 @@ CREATE TABLE listes_cadeaux (
   INDEX idx_listes_proprio (proprietaire_id)
 ) ENGINE=InnoDB;
 
--- 9. liste_items
+-- 9. liste_items — Listes_cadeaux (1) —— (0..N) liste_items
 CREATE TABLE liste_items (
   id                INT AUTO_INCREMENT PRIMARY KEY,
   liste_id          INT NOT NULL,
@@ -172,7 +178,7 @@ CREATE TABLE commentaires (
   INDEX idx_com_moderation (valide, rejete)
 ) ENGINE=InnoDB;
 
--- 12. payments (simulation : aucune donnée bancaire n'est stockée)
+-- 12. payments — Commandes (1) —— (0..1) payments (UNIQUE commande_id)
 CREATE TABLE payments (
   id                  INT AUTO_INCREMENT PRIMARY KEY,
   commande_id         INT NOT NULL,
@@ -181,6 +187,56 @@ CREATE TABLE payments (
   statut              VARCHAR(30)  NOT NULL,
   amount              DECIMAL(10,2) NOT NULL,
   created_at          TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  CONSTRAINT fk_pay_commande FOREIGN KEY (commande_id) REFERENCES commandes(id) ON DELETE CASCADE,
-  INDEX idx_pay_commande (commande_id)
+  CONSTRAINT uq_payments_commande UNIQUE (commande_id),
+  CONSTRAINT fk_pay_commande FOREIGN KEY (commande_id) REFERENCES commandes(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
+
+-- ============================================================
+-- Données de démo (mot de passe de TOUS les comptes : Password123!)
+-- Hash bcrypt généré avec bcryptjs (BCRYPT_ROUNDS=10)
+-- ============================================================
+
+INSERT INTO users (id, nom, email, password_hash, role) VALUES
+ (1,'Admin Grasset','admin@librairie.test','$2b$10$.tyC3BmkfrPoFKbcplssU.mZMcnsBqDPcgUPyeKysRnMigkeNOs2O','administrateur'),
+ (2,'Gaëlle Gestionnaire','gestionnaire@librairie.test','$2b$10$.tyC3BmkfrPoFKbcplssU.mZMcnsBqDPcgUPyeKysRnMigkeNOs2O','gestionnaire'),
+ (3,'Eric Editeur','editeur@librairie.test','$2b$10$.tyC3BmkfrPoFKbcplssU.mZMcnsBqDPcgUPyeKysRnMigkeNOs2O','editeur'),
+ (4,'Alice Client','alice@librairie.test','$2b$10$.tyC3BmkfrPoFKbcplssU.mZMcnsBqDPcgUPyeKysRnMigkeNOs2O','client'),
+ (5,'Bob Client','bob@librairie.test','$2b$10$.tyC3BmkfrPoFKbcplssU.mZMcnsBqDPcgUPyeKysRnMigkeNOs2O','client');
+
+INSERT INTO categories (id, nom, description) VALUES
+ (1,'Cuisine française','Classiques et traditions culinaires de France'),
+ (2,'Pâtisserie','Desserts, viennoiseries et techniques sucrées'),
+ (3,'Cuisine du monde','Saveurs internationales et voyages gustatifs'),
+ (4,'Healthy & végétarien','Alimentation saine, végétarienne et bien-être');
+
+INSERT INTO ouvrages (id, titre, auteur, isbn, description, prix, stock, image_url, categorie_id) VALUES
+ (1,'Saveurs de Provence','Camille Dubois','9782100001001','Herbes, olive et soleil : 80 recettes provençales.',24.90,12,'/image/provence.jpg',1),
+ (2,'Le Grand Livre de la Pâtisserie','Sophie Martin','9782100001002','Techniques de base et recettes de pâtisserie française.',39.99,8,'/image/patisserie.jpg',2),
+ (3,'Street Food du Monde','Marco Rivera','9782100001003','Du taco au bao : street food authentique à la maison.',29.50,15,'/image/streetfood.jpg',3),
+ (4,'Cuisine végétarienne gourmande','Léa Bernard','9782100001004','Plats végétariens riches en goût, sans compromis.',22.00,20,'/image/vegetarien.jpg',4),
+ (5,'Boulangerie artisanale','Jean Lefèvre','9782100001005','Pains, brioches et techniques de fournil.',34.90,6,'/image/boulangerie.jpg',2),
+ (6,'Bistrot parisien','Antoine Rousseau','9782100001006','Classiques de bistrot revisités pour la maison.',27.80,10,'/image/bistrot.jpg',1),
+ (7,'Asie en 30 minutes','Yuki Tanaka','9782100001007','Recettes rapides inspirées du Japon, de la Thaïlande et de la Corée.',21.50,14,'/image/asie.jpg',3),
+ (8,'Smoothies & bowls energy','Nina Patel','9782100001008','Bol énergisants, smoothies et petits-déjeuners healthy.',18.90,0,'/image/smoothies.jpg',4);
+
+-- Commande d'Alice (payée) : droit d'avis sur ouvrages 1 et 3
+INSERT INTO commandes (id, client_id, total, statut, adresse_livraison, mode_livraison, mode_paiement, payment_provider_id)
+ VALUES (1,4,54.40,'payee','123 rue Test, Montréal','standard','simulation','SIM-SEED-0001');
+INSERT INTO commande_items (commande_id, ouvrage_id, quantite, prix_unitaire) VALUES
+ (1,1,1,24.90),(1,3,1,29.50);
+INSERT INTO payments (commande_id, provider, provider_payment_id, statut, amount)
+ VALUES (1,'simulation','SIM-SEED-0001','reussi',54.40);
+
+INSERT INTO avis (client_id, ouvrage_id, note, commentaire) VALUES
+ (4,1,5,'Recettes claires et parfumées, un vrai voyage en Provence.');
+
+INSERT INTO commentaires (client_id, ouvrage_id, contenu, valide, date_validation, valide_par) VALUES
+ (4,1,'Belle édition, photos appétissantes.',TRUE,NOW(),3);
+INSERT INTO commentaires (client_id, ouvrage_id, contenu) VALUES
+ (4,3,'J''ai adoré les tacos — en attente de validation.');
+
+INSERT INTO panier (id, client_id, actif) VALUES (1,5,TRUE);
+INSERT INTO panier_items (panier_id, ouvrage_id, quantite, prix_unitaire) VALUES (1,5,1,34.90);
+
+INSERT INTO listes_cadeaux (id, nom, proprietaire_id, code_partage) VALUES (1,'Anniversaire de Bob',5,'a1b2c3d4e5f6');
+INSERT INTO liste_items (liste_id, ouvrage_id, quantite_souhaitee) VALUES (1,2,2),(1,4,1);

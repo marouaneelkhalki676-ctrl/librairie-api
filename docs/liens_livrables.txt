@@ -1,0 +1,15 @@
+LivresGourmands.net — Liens des livrables (Étape 03)
+Binôme : Marouane Elkhalki & Hatim Byad
+Cours : 420-WA6-AG — Kahina Tamazouzt — Automne 2026
+
+GitHub (dépôt) :
+https://github.com/marouaneelkhalki676-ctrl/librairie-api
+
+Figma (maquettes / wireframes) :
+https://www.figma.com/design/XkXYfHLfeynEFwUB5me31r/Wireframes?node-id=0-1&t=CDV4PY147gwb76Gh-1
+
+Prototype interactif (parcours Client / Ami / Admin) :
+https://www.figma.com/proto/XkXYfHLfeynEFwUB5me31r/Wireframes?node-id=0-1&t=CDV4PY147gwb76Gh-1
+
+Vidéo démo Full HD :
+fournie dans le ZIP Léa — Remise_Etape03_LEA

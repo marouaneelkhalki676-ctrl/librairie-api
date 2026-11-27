@@ -1,0 +1,4 @@
+/* Styles de base minimaux — la charte est dans assets/theme.css */
+#root {
+  min-height: 100vh;
+}
